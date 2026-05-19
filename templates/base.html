@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMS Pro - {% block title %}{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Top Navigation & Status Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo">
+        <i class='bx bx-shield-quarter logo-icon'></i>
+        <span class="logo-text">CMS<span class="logo-accent">Pro</span></span>
+      </div>
+      <div class="topbar-badge" id="systemStatus">
+        <span class="pulse-dot"></span> LIVE
+      </div>
+    </div>
+    
+    <div class="topbar-center">
+      <div class="clock" id="clock">--:--:--</div>
+      <div class="date" id="date">Loading…</div>
+    </div>
+    
+    <div class="topbar-right">
+       <button class="btn btn-ghost" id="btnFullscreen" title="Toggle fullscreen"><i class='bx bx-fullscreen'></i> F11</button>
+       <div class="camera-indicator" id="cameraIndicator">
+          <span id="fpsDisplay">0 FPS</span>
+       </div>
+    </div>
+  </header>
+
+  <!-- Layout Wrapper -->
+  <div class="layout">
+    
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+       <a href="/" class="nav-item {% if request.path == '/' %}active{% endif %}">
+         <i class='bx bx-grid-alt'></i> <span>Dashboard</span>
+       </a>
+       <a href="/suspects" class="nav-item {% if '/suspects' in request.path %}active{% endif %}">
+         <i class='bx bx-group'></i> <span>Suspect DB</span>
+       </a>
+       <a href="/history" class="nav-item {% if '/history' in request.path %}active{% endif %}">
+         <i class='bx bx-history'></i> <span>Alert History</span>
+       </a>
+       <a href="/training" class="nav-item {% if '/training' in request.path %}active{% endif %}">
+         <i class='bx bx-brain'></i> <span>AI Training</span>
+       </a>
+    </nav>
+    
+    <!-- Main Content Area -->
+    <main class="content-area">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <!-- Global Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="/static/js/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

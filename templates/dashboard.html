@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Live Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-grid">
+  <!-- VIDEO PANEL -->
+  <section class="video-panel" id="videoPanel">
+    <div class="video-wrapper">
+      <img id="videoFeed" src="/video_feed" alt="Live Feed" />
+      <div class="video-overlay-tl">
+        <span class="tag"><i class='bx bx-cctv'></i> CAMERA 01</span>
+        <span class="tag" id="feedType">LIVE</span>
+      </div>
+      <div class="video-overlay-br" id="confBadges"></div>
+    </div>
+  </section>
+
+  <!-- SIDE PANEL: Stats & Active Alert -->
+  <aside class="dashboard-side">
+    <!-- Alert Status -->
+    <div class="card alert-card" id="alertCard">
+      <div class="card-label">CURRENT THREAT LEVEL</div>
+      <div class="alert-level-badge" id="alertBadge">OBSERVE</div>
+      <p class="alert-desc" id="alertDesc">No significant threats detected.</p>
+      <div class="alert-flags" id="alertFlags"></div>
+    </div>
+
+    <!-- Detection Stats -->
+    <div class="card stats-card">
+      <div class="card-label">REAL-TIME DETECTIONS</div>
+      <div class="stats-grid">
+        <div class="stat-item" id="statWeapon">
+          <div class="stat-icon weapon-icon"><i class='bx bx-target-lock'></i></div>
+          <div class="stat-value" id="weaponCount">0</div>
+          <div class="stat-name">Weapons</div>
+        </div>
+        <div class="stat-item" id="statViolence">
+          <div class="stat-icon violence-icon"><i class='bx bx-bolt-circle'></i></div>
+          <div class="stat-conf" id="violenceConf">0%</div>
+          <div class="stat-name">Violence</div>
+        </div>
+        <div class="stat-item" id="statFace">
+          <div class="stat-icon face-icon"><i class='bx bx-face'></i></div>
+          <div class="stat-value" id="faceCount">0</div>
+          <div class="stat-name">Faces</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Suspect ID -->
+    <div class="card suspect-card" id="suspectCard">
+      <div class="card-label">IDENTIFIED PERSON</div>
+      <div class="suspect-row">
+        <div class="suspect-avatar" id="suspectAvatar"><i class='bx bx-user'></i></div>
+        <div class="suspect-info">
+          <div class="suspect-name" id="suspectName">–</div>
+          <div class="suspect-role" id="suspectRole">Not identified</div>
+          <div class="suspect-id" id="suspectIdDisplay"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

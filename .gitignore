@@ -1,0 +1,103 @@
+# ============================================================
+#  Crime Monitoring System — .gitignore
+# ============================================================
+
+# ─── Python ──────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.pyc
+
+# ─── Virtual Environments ────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.env
+
+# ─── Distribution / Packaging ────────────────────────────────
+dist/
+build/
+*.egg-info/
+*.egg
+*.whl
+MANIFEST
+
+# ─── Jupyter Notebooks ───────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+
+# ─── SQLite / Database Files ─────────────────────────────────
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+
+
+# ─── Data Folder ─────────────────────────────────────────────
+data/
+
+# ─── Logs ────────────────────────────────────────────────────
+logs/
+*.log
+*.log.*
+
+# ─── Reports & Presentations ─────────────────────────────────
+*.pptx
+*.pdf
+BE_Project_Report_Template_Sem_II_25-26/
+
+# ─── Installers / Binaries ───────────────────────────────────
+*.exe
+*.msi
+*.dll
+*.so
+*.dylib
+
+# ─── Docker ──────────────────────────────────────────────────
+# Uncomment if you do not want to track Dockerfile in git
+# Dockerfile
+.dockerignore
+docker-compose.override.yml
+
+# ─── IDE / Editor ────────────────────────────────────────────
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# ─── OS Generated ────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ─── Environment / Secrets ───────────────────────────────────
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+config.local.*
+
+# ─── Coverage / Testing ──────────────────────────────────────
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# ─── Static / Uploads (optional — remove if you want to track) ─
+static/uploads/
+static/captured_frames/
+
+# ─── Misc ────────────────────────────────────────────────────
+*.bak
+*.tmp
+*.swp

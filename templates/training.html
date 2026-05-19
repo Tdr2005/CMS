@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}AI Training Center{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1><i class='bx bx-brain'></i> AI Algorithm Training Center</h1>
+  <p class="subtitle">Fine-tune detection pipelines and incrementally train models.</p>
+</div>
+
+<div class="training-grid">
+  <!-- Controls -->
+  <div class="card controls-wrap">
+    <div class="card-label">MODEL OPERATIONS</div>
+    <div class="training-controls">
+      <button class="btn btn-train-large" data-model="weapon">
+        <i class='bx bx-target-lock icon'></i>
+        <div class="details">
+          <span class="title">Train Weapon Model</span>
+          <span class="desc">YOLOv5s | 30 Epochs | Auto-Augment</span>
+        </div>
+      </button>
+
+      <button class="btn btn-train-large" data-model="violence">
+        <i class='bx bx-bolt-circle icon'></i>
+        <div class="details">
+          <span class="title">Train Violence Model</span>
+          <span class="desc">MobileNetV2 | 128x128 | Fine-tune Base</span>
+        </div>
+      </button>
+
+      <button class="btn btn-train-large" data-model="face">
+        <i class='bx bx-face icon'></i>
+        <div class="details">
+          <span class="title">Train Face Recognizer</span>
+          <span class="desc">Haar + LBPH | Train on active DB</span>
+        </div>
+      </button>
+
+      <button class="btn btn-outline btn-train-large" data-model="all" style="grid-column: 1 / -1; margin-top: 10px;">
+        <i class='bx bx-play-circle icon'></i>
+        <div class="details">
+          <span class="title">Execute Full Pipeline Training</span>
+          <span class="desc">Sequential execution of all algorithms</span>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Live Logs -->
+  <div class="card terminal-card" id="terminalContainer">
+    <div class="card-label-row">
+      <span class="card-label">TERMINAL OUTPUT</span>
+      <div id="trainingStatusBadge" class="status-badge idle">IDLE</div>
+    </div>
+    
+    <div class="terminal-window" id="trainingLog">
+      <div class="log-placeholder">Select a training job to begin...</div>
+    </div>
+    
+    <div class="training-progress" id="trainingProgress" style="display:none; margin-top: 20px;">
+      <div class="progress-bar-wrap"><div class="progress-bar-fill pulse-bg" id="progressFill"></div></div>
+      <span id="progressLabel" style="font-family: var(--font-mono); font-size: 11px;">Compiling model context...</span>
+    </div>
+  </div>
+
+  <!-- History -->
+  <div class="card job-history-card" style="grid-column: 1 / -1;">
+    <div class="card-label">RECENT TRAINING JOBS</div>
+    <div class="table-container" style="max-height: 250px;">
+      <table class="data-table" id="jobsTable">
+        <thead>
+          <tr>
+            <th>Job ID</th>
+            <th>Algorithm</th>
+            <th>Status</th>
+            <th>Started</th>
+            <th>Finished</th>
+          </tr>
+        </thead>
+        <tbody id="jobsList">
+          <tr><td colspan="5" class="history-placeholder text-center">Loading jobs...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/training.js"></script>
+{% endblock %}

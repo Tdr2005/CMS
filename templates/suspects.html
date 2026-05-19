@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Suspect Database{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1><i class='bx bx-group'></i> Suspect Database</h1>
+  <p class="subtitle">Manage known targets and authorized personnel.</p>
+</div>
+
+<div class="suspects-grid">
+  <!-- Database List -->
+  <div class="card full-height-card">
+    <div class="card-label-row">
+      <span class="card-label">REGISTERED PERSONS</span>
+      <span class="db-count" id="dbCount">0 persons</span>
+    </div>
+    <div class="table-container">
+      <table class="data-table" id="suspectsTable">
+        <thead>
+          <tr>
+            <th>Unique ID</th>
+            <th>Full Name</th>
+            <th>Role</th>
+            <th>Face Samples</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="suspectDbList">
+          <tr><td colspan="6" class="history-placeholder text-center">Loading database...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Capture Panel -->
+  <div class="card side-card">
+    <div class="card-label"><i class='bx bx-user-plus'></i> ADD NEW PERSON</div>
+    <p class="instruction-text">Position subject in view of Camera 01 before registering.</p>
+    
+    <form id="addSuspectForm" class="suspect-form mt-2">
+      <div class="form-group">
+        <label>Unique Identification (ID)</label>
+        <input type="text" id="suspectInputId" class="form-input" placeholder="e.g. S005" required />
+      </div>
+      <div class="form-group">
+        <label>Full Legal Name</label>
+        <input type="text" id="suspectInputName" class="form-input" placeholder="Doe, John" required />
+      </div>
+      <div class="form-group">
+        <label>System Role Mapping</label>
+        <select id="suspectInputRole" class="form-input form-select">
+          <option value="Suspect">Target / Suspect</option>
+          <option value="Law Enforcer">Authorized / Law Enforcer</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-large mt-3" id="btnAddSuspect">
+        <i class='bx bx-camera'></i> Start Face Capture
+      </button>
+    </form>
+    
+    <div class="capture-progress" id="captureProgress" style="display:none;">
+      <div class="progress-bar-wrap"><div class="progress-bar-fill pulse-bg"></div></div>
+      <span class="progress-text">Capturing 40 frames from live feed...</span>
+    </div>
+
+    <div class="form-feedback" id="formFeedback"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/suspects.js"></script>
+{% endblock %}
