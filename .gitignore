@@ -64,6 +64,11 @@ BE_Project_Report_Template_Sem_II_25-26/
 .dockerignore
 docker-compose.override.yml
 
+models/
+*.pt
+*.keras
+*.yml
+
 # ─── IDE / Editor ────────────────────────────────────────────
 .vscode/
 .idea/
